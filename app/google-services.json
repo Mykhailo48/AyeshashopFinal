@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1080343010613",
+    "project_id": "ayeshashop-1b979",
+    "storage_bucket": "ayeshashop-1b979.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1080343010613:android:ea793035206eba2a32007c",
+        "android_client_info": {
+          "package_name": "com.example.ayeshashop"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDR588MhrCxRYIeNA9-7SnboxdIzDOIoHs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
