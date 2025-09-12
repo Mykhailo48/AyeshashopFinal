@@ -21,10 +21,11 @@ public class LoginActivity extends AppCompatActivity {
 
         mAuth = FirebaseAuth.getInstance();
 
-        emailEditText = findViewById(R.id.et_email);
-        passwordEditText = findViewById(R.id.et_password);
-        loginButton = findViewById(R.id.btn_login);
-        goToRegister = findViewById(R.id.tv_register);
+        emailEditText = findViewById(R.id.edtEmail);
+        passwordEditText = findViewById(R.id.edtPassword);
+        loginButton = findViewById(R.id.btnLogin);
+        goToRegister = findViewById(R.id.btnRegisterAccount);
+
 
         loginButton.setOnClickListener(v -> loginUser());
 

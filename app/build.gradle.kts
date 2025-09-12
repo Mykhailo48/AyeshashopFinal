@@ -40,6 +40,3 @@ dependencies {
     implementation("com.google.firebase:firebase-firestore:24.10.0")
 }
 
-
-// Needed for Firebase
-apply(plugin = "com.google.gms.google-services")

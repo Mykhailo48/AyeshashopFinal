@@ -1,37 +1,137 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
-    android:padding="24dp"
-    android:gravity="center"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    tools:context=".RegisterActivity"
+    android:background="@color/background">
 
+    <!-- App Name -->
     <TextView
-        android:text="Create Account"
-        android:textSize="22sp"
-        android:layout_marginBottom="16dp"
+        android:id="@+id/tvAppName"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/briem_hand_bold"
+        android:text="@string/app_name"
+        android:textColor="@color/primary"
+        android:textSize="32sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
+    <!-- Register Title -->
+    <TextView
+        android:id="@+id/tvRegister"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="60dp"
+        android:fontFamily="@font/inter_extra_bold"
+        android:text="@string/register_account"
+        android:textColor="@color/textPrimary"
+        android:textSize="24sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvAppName" />
+
+    <!-- Email -->
     <EditText
         android:id="@+id/et_email"
-        android:hint="Email"
-        android:inputType="textEmailAddress"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="16dp"
+        android:autofillHints="emailAddress"
+        android:background="@drawable/bg_input"
+        android:fontFamily="@font/inter_regular"
+        android:hint="@string/email"
+        android:imeOptions="actionNext"
+        android:inputType="textEmailAddress"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="16dp"
+        android:textColor="@color/textPrimary"
+        android:textColorHint="@color/textHint"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/tvRegister" />
 
+    <!-- Password -->
     <EditText
         android:id="@+id/et_password"
-        android:hint="Password"
-        android:inputType="textPassword"
-        android:layout_marginTop="12dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="12dp"
+        android:autofillHints="password"
+        android:background="@drawable/bg_input"
+        android:fontFamily="@font/inter_regular"
+        android:hint="@string/password"
+        android:imeOptions="actionDone"
+        android:inputType="textPassword"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="16dp"
+        android:textColor="@color/textPrimary"
+        android:textColorHint="@color/textHint"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/et_email" />
 
+    <!-- Register Button -->
     <Button
         android:id="@+id/btn_register"
-        android:text="Register"
-        android:layout_marginTop="20dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
-</LinearLayout>
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/bg_btn"
+        android:fontFamily="@font/inter_semi_bold"
+        android:paddingVertical="16dp"
+        android:text="@string/register_account"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="@drawable/bg_ripple_border_16"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/et_password" />
+
+    <!-- Already have account? -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:fontFamily="@font/inter_regular"
+            android:text="@string/you_already_have_an_account"
+            android:textColor="@color/textGray"
+            android:textSize="14sp" />
+
+        <!-- ✅ Fixed: this is now a Button instead of TextView -->
+        <Button
+            android:id="@+id/btnLogin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@null"
+            android:fontFamily="@font/inter_semi_bold"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="8dp"
+            android:text="@string/login"
+            android:textColor="@color/primary"
+            android:textSize="14sp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="@drawable/bg_ripple_border_50per" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+

@@ -3,7 +3,6 @@ package com.example.ayeshashop.adapters;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -33,7 +32,8 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.VH> {
         this.listener = listener;
     }
 
-    @NonNull @Override
+    @NonNull
+    @Override
     public VH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View v = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_product, parent, false);
@@ -46,13 +46,17 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.VH> {
         h.iv.setImageResource(p.getImageResId());
         h.name.setText(p.getName());
         h.price.setText(String.format(Locale.getDefault(), "$%.2f", p.getPrice()));
+
+        // Click on cart icon
         h.btn.setOnClickListener(v -> {
             if (listener != null) listener.onView(p);
         });
     }
 
     @Override
-    public int getItemCount() { return visible.size(); }
+    public int getItemCount() {
+        return visible.size();
+    }
 
     public void filter(String query) {
         visible.clear();
@@ -70,16 +74,21 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.VH> {
     }
 
     public static class VH extends RecyclerView.ViewHolder {
-        ImageView iv;
-        TextView name, price;
-        Button btn;
+        ImageView iv;       // product image
+        TextView name;      // product name
+        TextView price;     // product price
+        ImageView btn;      // cart icon (changed from Button to ImageView)
+
         public VH(@NonNull View itemView) {
             super(itemView);
-            iv = itemView.findViewById(R.id.iv_product);
-            name = itemView.findViewById(R.id.tv_name);
-            price = itemView.findViewById(R.id.tv_price);
-            btn = itemView.findViewById(R.id.btn_view);
+            iv = itemView.findViewById(R.id.ivProduct);
+            name = itemView.findViewById(R.id.tvProductName);
+            price = itemView.findViewById(R.id.tvPrice);
+            btn = itemView.findViewById(R.id.icCart);
+
+
         }
     }
 }
+
 

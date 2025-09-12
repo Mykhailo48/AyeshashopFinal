@@ -1,46 +1,154 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    tools:context=".LoginActivity"
+    android:background="@color/background">
 
+    <!-- App name -->
     <TextView
-        android:text="Login"
-        android:textSize="26sp"
-        android:layout_marginBottom="24dp"
+        android:id="@+id/tvAppName"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/briem_hand_bold"
+        android:text="@string/app_name"
+        android:textColor="@color/primary"
+        android:textSize="32sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
+    <!-- Login title -->
+    <TextView
+        android:id="@+id/tvLogin"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="60dp"
+        android:fontFamily="@font/inter_extra_bold"
+        android:text="@string/login"
+        android:textColor="@color/textPrimary"
+        android:textSize="24sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvAppName" />
+
+    <!-- Username input -->
     <EditText
-        android:id="@+id/et_email"
-        android:hint="Email"
+        android:id="@+id/edtUserName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="16dp"
+        android:autofillHints="username"
+        android:background="@drawable/bg_input"
+        android:fontFamily="@font/inter_regular"
+        android:hint="@string/user_name"
+        android:imeOptions="actionNext"
+        android:inputType="textPersonName"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="16dp"
+        android:textColor="@color/textPrimary"
+        android:textColorHint="@color/textHint"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/tvLogin" />
+
+    <!-- Email input -->
+    <EditText
+        android:id="@+id/edtEmail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="12dp"
+        android:autofillHints="emailAddress"
+        android:background="@drawable/bg_input"
+        android:fontFamily="@font/inter_regular"
+        android:hint="@string/email"
+        android:imeOptions="actionNext"
         android:inputType="textEmailAddress"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="16dp"
+        android:textColor="@color/textPrimary"
+        android:textColorHint="@color/textHint"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/edtUserName" />
 
+    <!-- Password input -->
     <EditText
-        android:id="@+id/et_password"
-        android:hint="Password"
+        android:id="@+id/edtPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="12dp"
+        android:autofillHints="password"
+        android:background="@drawable/bg_input"
+        android:fontFamily="@font/inter_regular"
+        android:hint="@string/password"
+        android:imeOptions="actionDone"
         android:inputType="textPassword"
-        android:layout_marginTop="16dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="16dp"
+        android:textColor="@color/textPrimary"
+        android:textColorHint="@color/textHint"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/edtEmail" />
 
+    <!-- ✅ Fixed: Login button is now a <Button> -->
     <Button
-        android:id="@+id/btn_login"
-        android:text="Login"
-        android:layout_marginTop="24dp"
+        android:id="@+id/btnLogin"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/bg_btn"
+        android:fontFamily="@font/inter_semi_bold"
+        android:paddingVertical="16dp"
+        android:text="@string/login"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/edtPassword" />
 
-    <TextView
-        android:id="@+id/tv_register"
-        android:text="Don't have an account? Register here"
-        android:layout_marginTop="16dp"
-        android:textColor="@android:color/holo_blue_dark"
+    <!-- Bottom register section -->
+    <LinearLayout
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
-</LinearLayout>
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:fontFamily="@font/inter_regular"
+            android:text="@string/you_don_t_have_an_account"
+            android:textColor="@color/textGray"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/btnRegisterAccount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/inter_semi_bold"
+            android:foreground="@drawable/bg_ripple_border_50per"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="8dp"
+            android:text="@string/register_account"
+            android:textColor="@color/primary"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+

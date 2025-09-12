@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -12,7 +14,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Ayeshashop">
 
-        <!-- Login is the launcher -->
+        <!-- Launcher -->
         <activity
             android:name=".LoginActivity"
             android:exported="true">
@@ -22,21 +24,17 @@
             </intent-filter>
         </activity>
 
-        <!-- Register activity (no intent filter, so exported can be false or omitted) -->
-        <activity
-            android:name=".RegisterActivity"
-            android:exported="false" />
+        <!-- Other screens -->
+        <activity android:name=".RegisterActivity" android:exported="false" />
+        <activity android:name=".HomeActivity" android:exported="false" />
+        <!-- Remove this if you don't have MainActivity.java -->
+        <activity android:name=".MainActivity" android:exported="false" />
 
-        <!-- Home activity -->
-        <activity
-            android:name=".HomeActivity"
-            android:exported="false" />
-
-        <!-- If you still have MainActivity and it has no intent-filter, keep it like this -->
-        <activity
-            android:name=".MainActivity"
-            android:exported="false" />
+        <activity android:name=".ProductDetailActivity" android:exported="false" />
+        <activity android:name=".CartActivity" android:exported="false" />
+        <activity android:name=".CheckoutActivity" android:exported="false" />
+        <activity android:name=".OrderHistoryActivity" android:exported="false" />
+        <!-- ✅ Add this new activity for the details screen -->
+        <activity android:name=".OrderDetailActivity" android:exported="false" />
     </application>
-
-
 </manifest>
